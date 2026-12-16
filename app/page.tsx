@@ -58,12 +58,12 @@ export default async function HomePage() {
     jobTitle: "Group CFO",
     description: s.heroIntro,
     hasCredential: "Chartered Accountant (ICAI)",
-    sameAs: [s.linkedinUrl, ...c.platforms.map((p) => p.url), BOOK_SITE_URL].filter(Boolean),
+    sameAs: [s.linkedinUrl, ...c.platforms.map((p) => p.url), `${BOOK_SITE_URL}/author`].filter(Boolean),
   };
 
   return (
     <>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd).replace(/</g, "\\u003c") }} />
 
       {/* Hero and reach, on navy */}
       <section className="hero-band" aria-labelledby="hero-h">
